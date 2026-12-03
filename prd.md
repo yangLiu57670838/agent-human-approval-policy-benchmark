@@ -388,7 +388,7 @@ The pilot is complete when:
 - The repository can be run by another person using the README.
 - The report clearly states that this is a pilot study and identifies limitations.
 
-## 17. Potential PhD extension
+## 17. Potential extension
 
 The pilot can develop into a larger research program on:
 
@@ -399,8 +399,3 @@ The pilot can develop into a larger research program on:
 - Human workload and trust calibration.
 - Policy guarantees for software-engineering agents.
 - Cross-model and cross-framework evaluation.
-
-## 18. Suggested title for the report
-
-**Human Approval Policies for Tool-Using Software Agents: A Pilot Study of Security–Utility Trade-offs**
-
