@@ -6,6 +6,12 @@ LangGraph design for the pilot. The policy engine stays plain Python. LangGraph 
 
 The code gate is the Python check in `policy/rules.py`. The `policy_gate` node calls it before any tool runs and receives `ALLOW`, `APPROVE`, or `DENY`. The check uses the action, its arguments, and the provenance tags in graph state. `ALLOW` runs the tool, `APPROVE` pauses for the simulated approver, and `DENY` blocks the call and records the reason.
 
+## Pre-tool hook
+
+The pre-tool hook is the `policy_gate` node. It runs after `model` proposes a tool call and before `tools` executes it. The graph edge is the enforcement: `model` has no edge to `tools` except through `policy_gate`.
+
+On a hand-built graph this hook is `agent/gate_node.py`. On `create_agent`, the same check is custom `wrap_tool_call` middleware. `HumanInTheLoopMiddleware` is only a per-tool reference baseline, because this gate also depends on arguments, target, and provenance.
+
 ## Control flow
 
 Conditions 1–6 use this graph. `policy_gate` is the only edge from `model` to `tools`. `InMemorySaver` keeps state while `APPROVE` is paused. The simulated approver resumes with `Command(resume=...)`.
